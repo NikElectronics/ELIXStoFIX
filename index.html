@@ -596,6 +596,84 @@
             box-shadow: 0 8px 18px rgba(52, 152, 219, 0.35);
         }
 
+        /* ===== Баннер новостей ===== */
+        .news-banner {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 18px 24px;
+            background: linear-gradient(135deg, #1b263b 0%, #2c3e50 50%, #5b2c6f 100%);
+            border-radius: var(--radius-md);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: var(--shadow-md);
+            color: #fff;
+            text-decoration: none;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .news-banner:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .news-banner-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #f1c40f;
+            font-size: 1.35rem;
+        }
+
+        .news-banner-text {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 0;
+        }
+
+        .news-banner-title {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 1.15rem;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+        }
+
+        .news-banner-badge {
+            padding: 2px 9px;
+            border-radius: 999px;
+            background: #e67e22;
+            color: #fff;
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+        }
+
+        .news-banner-desc {
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.82);
+        }
+
+        .news-banner-arrow {
+            margin-left: auto;
+            flex-shrink: 0;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1.1rem;
+            transition: transform 0.25s ease, color 0.25s ease;
+        }
+
+        .news-banner:hover .news-banner-arrow {
+            transform: translateX(4px);
+            color: #fff;
+        }
+
         /* ===== Выдвижное меню (бургер) ===== */
         .hamburger {
             position: sticky;
@@ -606,7 +684,9 @@
             justify-content: center;
             align-items: center;
             gap: 8px;
-            width: 112px;
+            width: auto;
+            min-width: 112px;
+            padding: 0 18px;
             height: 54px;
             margin-right: auto;
             margin-bottom: 18px;
@@ -872,6 +952,25 @@
                 font-size: 1.3rem;
             }
 
+            .news-banner {
+                padding: 14px 16px;
+                gap: 12px;
+            }
+
+            .news-banner-icon {
+                width: 44px;
+                height: 44px;
+                font-size: 1.15rem;
+            }
+
+            .news-banner-title {
+                font-size: 1.02rem;
+            }
+
+            .news-banner-desc {
+                font-size: 0.86rem;
+            }
+
             .slogan {
                 font-size: 0.95rem;
                 padding: 7px 14px;
@@ -978,7 +1077,7 @@
                 <span></span>
                 <span></span>
             </span>
-            <em class="hamburger-label">Меню</em>
+            <em class="hamburger-label">Меню (нажми меня)</em>
         </button>
 
         <!-- Выдвижное меню -->
@@ -989,6 +1088,7 @@
                 <button class="side-menu-close" id="menuClose" aria-label="Закрыть меню">&times;</button>
             </div>
             <div class="side-menu-links">
+                <a class="nav-link" href="news.html"><i class="fas fa-newspaper"></i> Новости</a>
                 <a class="nav-link" href="connectors.html"><i class="fas fa-book-open"></i> Описание</a>
                 <a class="nav-link" href="lxt_lite.html"><i class="fas fa-feather"></i> Версия Light</a>
                 <a class="nav-link" href="lxt.html"><i class="fas fa-battery-three-quarters"></i> Инструкция LXT</a>
@@ -1048,6 +1148,15 @@
         </header>
 
         <div class="main-content">
+            <a href="news.html" class="news-banner">
+                <span class="news-banner-icon"><i class="fas fa-newspaper"></i></span>
+                <span class="news-banner-text">
+                    <span class="news-banner-title">Новости <span class="news-banner-badge">NEW</span></span>
+                    <span class="news-banner-desc">Тестовая прошивка 5.2.1 — что нового</span>
+                </span>
+                <span class="news-banner-arrow"><i class="fas fa-arrow-right"></i></span>
+            </a>
+
             <div class="section">
                 <h2><i class="fas fa-info-circle"></i> Общий вид устройства</h2>
                 <div class="image-container">

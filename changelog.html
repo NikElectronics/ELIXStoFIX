@@ -217,9 +217,133 @@
             font-size: 0.9rem;
         }
 
+        /* Переключатель веток прошивок */
+        .branch-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .branch-tab {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 11px 22px;
+            background: #fff;
+            color: var(--secondary-color);
+            border: 2px solid rgba(52, 152, 219, 0.35);
+            border-radius: 999px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.25s ease;
+        }
+
+        .branch-tab i {
+            color: var(--accent-color);
+        }
+
+        .branch-tab .tab-count {
+            padding: 1px 9px;
+            border-radius: 999px;
+            background: rgba(52, 152, 219, 0.14);
+            color: var(--accent-color);
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .branch-tab:hover {
+            border-color: var(--accent-color);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .branch-tab.active {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            color: #fff;
+        }
+
+        .branch-tab.active i,
+        .branch-tab.active .tab-count {
+            color: #fff;
+        }
+
+        .branch-tab.active .tab-count {
+            background: rgba(255, 255, 255, 0.22);
+        }
+
+        .branch-tab[data-branch="test"] i {
+            color: #e67e22;
+        }
+
+        .branch-tab[data-branch="test"].active {
+            background: #f39c12;
+            border-color: #f39c12;
+        }
+
+        .branch-tab[data-branch="test"].active i {
+            color: #fff;
+        }
+
+        .branch-panel {
+            display: none;
+        }
+
+        .branch-panel.active {
+            display: block;
+        }
+
+        /* Карточка тестовой прошивки */
+        .version-card.test {
+            border-left-color: #f39c12;
+        }
+
+        .badge.test {
+            background: #f39c12;
+        }
+
+        .version-card.test .dl-btn {
+            background: linear-gradient(135deg, #f5b041, #f39c12);
+            box-shadow: 0 3px 10px rgba(243, 156, 18, 0.35);
+        }
+
+        .version-card.test .dl-btn:hover {
+            box-shadow: 0 8px 18px rgba(243, 156, 18, 0.45);
+        }
+
+        .test-note {
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            margin-top: 14px;
+            padding: 11px 15px;
+            border: 1px solid rgba(243, 156, 18, 0.4);
+            border-radius: var(--radius-sm);
+            background: rgba(243, 156, 18, 0.12);
+            color: #8a5b00;
+            font-size: 0.98rem;
+            line-height: 1.55;
+        }
+
+        .test-note i {
+            margin-top: 5px;
+            color: #e67e22;
+        }
+
         @media (max-width: 600px) {
             header h1 {
                 font-size: 1.45rem;
+            }
+
+            .branch-tab {
+                flex: 1;
+                justify-content: center;
+                padding: 10px 12px;
+                font-size: 0.95rem;
             }
 
             .version-card {
@@ -243,6 +367,21 @@
             <h1><i class="fas fa-history"></i> История обновлений</h1>
             <p>Что нового в прошивках диагностического модуля ЭликсToFix</p>
         </header>
+
+        <div class="branch-tabs" role="tablist" aria-label="Ветки прошивок">
+            <button type="button" class="branch-tab active" data-branch="stable" role="tab" aria-selected="true"
+                aria-controls="branch-stable">
+                <i class="fas fa-shield-alt"></i> Стабильные
+                <span class="tab-count">9</span>
+            </button>
+            <button type="button" class="branch-tab" data-branch="test" role="tab" aria-selected="false"
+                aria-controls="branch-test">
+                <i class="fas fa-flask"></i> Тестовые
+                <span class="tab-count">1</span>
+            </button>
+        </div>
+
+        <div class="branch-panel active" id="branch-stable" role="tabpanel">
 
         <div class="version-card latest">
             <div class="version-head">
@@ -371,10 +510,68 @@
             </ul>
         </div>
 
+        </div>
+
+        <div class="branch-panel" id="branch-test" role="tabpanel">
+            <div class="version-card test">
+                <div class="version-head">
+                    <h2>Версия 5.2.1</h2>
+                    <span class="badge test">ТЕСТ</span>
+                    <span class="badge date">19.11.2026</span>
+                    <a href="files/lxtfix_test_V5.2.1.bin" download class="dl-btn">
+                        <i class="fas fa-download"></i> Скачать
+                    </a>
+                </div>
+                <ul>
+                    <li><strong>Добавлена альтернативная альфа версия ПО для Makita LXT</strong></li>
+                    <li><strong>Убран баг со всплыванием ошибки</strong> при чтении данных с чипом F0513</li>
+                    <li><strong>В Captive Portal больше не всплывает сообщение Unauthorized</strong></li>
+                    <li><strong>Мелкие улучшения</strong> WEB интерфейса</li>
+                </ul>
+                <div class="test-note">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span>Прошивка предназначена для тестирования и может работать нестабильно.</span>
+                </div>
+            </div>
+        </div>
+
         <a href="firmware.html" class="back-link">
             <i class="fas fa-arrow-left"></i> К инструкции по обновлению
         </a>
     </div>
+
+    <script>
+        (function () {
+            var tabs = document.querySelectorAll('.branch-tab');
+            var panels = document.querySelectorAll('.branch-panel');
+
+            function showBranch(branch) {
+                tabs.forEach(function (tab) {
+                    var isActive = tab.dataset.branch === branch;
+                    tab.classList.toggle('active', isActive);
+                    tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
+                });
+                panels.forEach(function (panel) {
+                    panel.classList.toggle('active', panel.id === 'branch-' + branch);
+                });
+            }
+
+            tabs.forEach(function (tab) {
+                tab.addEventListener('click', function () {
+                    showBranch(tab.dataset.branch);
+                    try {
+                        history.replaceState(null, '', '#' + tab.dataset.branch);
+                    } catch (e) {
+                        /* локальное открытие файла может запрещать change history */
+                    }
+                });
+            });
+
+            if (location.hash === '#test') {
+                showBranch('test');
+            }
+        })();
+    </script>
 </body>
 
 </html>

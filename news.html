@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Новости · ЭликсToFix</title>
+    <link rel="icon" type="image/png" href="ava.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #1a2b3c;
+            --secondary-color: #2c3e50;
+            --accent-color: #3498db;
+            --accent-light: #5dade2;
+            --lxt-color: #3498db;
+            --text-color: #333;
+            --radius-sm: 10px;
+            --radius-md: 14px;
+            --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: radial-gradient(90rem 90rem at 110% -10%, rgba(162, 28, 175, 0.18), transparent 60%),
+                radial-gradient(80rem 80rem at -10% 15%, rgba(8, 145, 178, 0.22), transparent 55%),
+                #f4f6f9;
+            color: var(--text-color);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 24px 20px 40px;
+        }
+
+        header {
+            text-align: center;
+            padding: 34px 20px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: #fff;
+            border-radius: var(--radius-md);
+            margin-bottom: 26px;
+            box-shadow: var(--shadow-md);
+        }
+
+        header h1 {
+            font-size: 1.9rem;
+            margin-bottom: 8px;
+        }
+
+        header h1 i {
+            color: var(--accent-light);
+            margin-right: 6px;
+        }
+
+        header p {
+            font-size: 1.05rem;
+            opacity: 0.85;
+        }
+
+        /* Новостная заметка */
+        .news-article {
+            background: #fff;
+            border-radius: var(--radius-sm);
+            box-shadow: var(--shadow-sm);
+            padding: 28px 30px;
+            margin-bottom: 18px;
+            border-top: 4px solid var(--accent-color);
+            transition: box-shadow 0.25s ease;
+        }
+
+        .news-article:hover {
+            box-shadow: var(--shadow-md);
+        }
+
+        .news-meta {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 12px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            color: #fff;
+            background: var(--lxt-color);
+        }
+
+        .badge.new {
+            background: #27ae60;
+        }
+
+        .badge.date {
+            background: #8395a7;
+            font-weight: 600;
+        }
+
+        .news-article h2 {
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+            line-height: 1.35;
+            margin-bottom: 14px;
+        }
+
+        .news-lead {
+            font-size: 1.12rem;
+            color: #44515e;
+            margin-bottom: 14px;
+        }
+
+        .news-article p {
+            font-size: 1.06rem;
+            margin-bottom: 12px;
+        }
+
+        .news-article p:last-child {
+            margin-bottom: 0;
+        }
+
+        .news-article strong {
+            color: var(--secondary-color);
+        }
+
+        .news-top {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 22px;
+            background: #fff;
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            border-radius: 999px;
+            border: 2px solid rgba(52, 152, 219, 0.35);
+            box-shadow: var(--shadow-sm);
+            transition: all 0.25s ease;
+        }
+
+        .back-link:hover {
+            background: var(--accent-color);
+            color: #fff;
+            border-color: transparent;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(52, 152, 219, 0.3);
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 1.45rem;
+            }
+
+            .news-article {
+                padding: 20px 18px;
+            }
+
+            .news-article h2 {
+                font-size: 1.25rem;
+            }
+
+            .news-lead,
+            .news-article p {
+                font-size: 1rem;
+            }
+
+            .back-link {
+                flex: 1;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-newspaper"></i> Новости</h1>
+            <p>Интересное из жизни проекта ЭликсToFix</p>
+        </header>
+
+        <div class="news-top">
+            <a href="index.html" class="back-link">
+                <i class="fas fa-arrow-left"></i> На главную
+            </a>
+        </div>
+
+        <article class="news-article">
+            <div class="news-meta">
+                <span class="badge new">НОВОЕ</span>
+                <span class="badge date">19.11.2026</span>
+            </div>
+            <h2>Тестовая прошивка 5.2.1: альтернативное альфа-ПО для Makita LXT</h2>
+
+            <p class="news-lead">В проекте появилась тестовая сборка 5.2.1 — возможность раньше других попробовать
+                альтернативную альфа-версию ПО для Makita LXT.</p>
+
+            <p>Главная новость релиза — <strong>альтернативная альфа версия ПО для Makita LXT</strong>. Это ещё один
+                вариант работы модуля, который пока живёт отдельно от стабильной ветки и предназначен для
+                экспериментов.</p>
+
+            <p>Заодно в сборке <strong>убран баг со всплыванием ошибки</strong> при чтении данных с чипом F0513, а в
+                Captive Portal больше <strong>не появляется сообщение Unauthorized</strong>. Плюс небольшие улучшения
+                WEB-интерфейса — мелочи, которые делают работу с модулем приятнее.</p>
+        </article>
+    </div>
+</body>
+
+</html>
